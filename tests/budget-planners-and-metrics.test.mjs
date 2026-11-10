@@ -107,6 +107,14 @@ test('direction: a shortfall bigger than a 20% cut of variable spending also mea
   assert.match(m.ly_do, /tăng thu nhập/);
 });
 
+test('cash (tien_mat) is its own group and counts in the emergency fund', () => {
+  const s = household();
+  s.holdings.push({ asset_id: 'TIEN_MAT', goal_id: 'G001', so_luong: 16500000, gia_von_vnd: 16500000, cap_nhat_luc: '' });
+  const dash = gs.buildDashboardPayload(s, TODAY);
+  assert.equal(dash.summary.theo_nhom.tien_mat, 16500000);
+  assert.equal(dash.budget.metrics.quy_khan_cap_thang, 3); // (33m deposit + 16.5m cash) / 16.5m spending
+});
+
 test('dau_tu_thu_nhap counts as spending but is never offered as a cut', () => {
   const s = household({ budget: [line('B001', 'thu_nhap', 'Lương', 20000000), line('B002', 'chi_bien_doi', 'Tiêu', 5000000),
     line('B003', 'dau_tu_thu_nhap', 'Upwork Plus', 520000)] });

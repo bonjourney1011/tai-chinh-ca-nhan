@@ -13,6 +13,7 @@
 .legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .legend .swatch { width: 14px; height: 14px; border-radius: 4px; }
 .legend .value { font-weight: 700; }
+.swatch--tien_mat { background: var(--g-tien_mat); }
 .swatch--tien_gui { background: var(--g-tien_gui); }
 .swatch--trai_phieu { background: var(--g-trai_phieu); }
 .swatch--co_phieu { background: var(--g-co_phieu); }

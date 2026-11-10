@@ -55,8 +55,8 @@ function buildTrend() {
     const date = new Date(Date.UTC(2026, 10, 6) - i * 86400000).toISOString().slice(0, 10);
     const k = 1 - i * 0.0016;
     const wobble = 1 + Math.sin(i / 6) * 0.012;
-    const row = { ngay: date, tien_gui: 170 * M * k, trai_phieu: 75 * M * k, co_phieu: 52 * M * k * wobble, vang: 18 * M * k, usd: 11 * M, khac: 3 * M, no: 40 * M };
-    out.push({ ...row, tong: row.tien_gui + row.trai_phieu + row.co_phieu + row.vang + row.usd + row.khac });
+    const row = { ngay: date, tien_mat: 6 * M, tien_gui: 170 * M * k, trai_phieu: 75 * M * k, co_phieu: 52 * M * k * wobble, vang: 18 * M * k, usd: 11 * M, khac: 3 * M, no: 40 * M };
+    out.push({ ...row, tong: row.tien_mat + row.tien_gui + row.trai_phieu + row.co_phieu + row.vang + row.usd + row.khac });
   }
   return out;
 }
@@ -82,7 +82,7 @@ export const demoPayload = {
   ok: true, today: '2026-11-06',
   data_as_of: { prices: '2026-11-05', plan: '2026-10-31', tracking: '2026-11-04', stale_days: 16 },
   summary: {
-    tong_tai_san: 331 * M, doi_dau_thang: 4.2 * M, theo_nhom: { tien_gui: 168 * M, trai_phieu: 74 * M, co_phieu: 56 * M, vang: 18 * M, usd: 11 * M, khac: 4 * M },
+    tong_tai_san: 337 * M, doi_dau_thang: 4.2 * M, theo_nhom: { tien_mat: 6 * M, tien_gui: 168 * M, trai_phieu: 74 * M, co_phieu: 56 * M, vang: 18 * M, usd: 11 * M, khac: 4 * M },
     no: 38 * M, quy_khan_cap_thang: 3.4, can_gui_thang_nay: 20.5 * M, da_gui_thang_nay: 14.5 * M
   },
   alerts: [

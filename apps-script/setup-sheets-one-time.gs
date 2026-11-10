@@ -34,7 +34,7 @@ var NUMBER_FORMATS = {
   Contributions: { thoi_gian: 'dd/MM/yyyy HH:mm', ngay: 'dd/MM/yyyy', so_tien_vnd: '#,##0', so_luong: '#,##0.######', gia_don_vi: '#,##0.00' },
   Holdings: { so_luong: '#,##0.######', gia_von_vnd: '#,##0', cap_nhat_luc: 'dd/MM/yyyy HH:mm' },
   Manual_Prices: { thoi_gian: 'dd/MM/yyyy HH:mm', ngay: 'dd/MM/yyyy', gia: '#,##0.00', lai_suat_nam: '0.0%' },
-  Snapshot: { ngay: 'dd/MM/yyyy', tong: '#,##0', tien_gui: '#,##0', trai_phieu: '#,##0', co_phieu: '#,##0', vang: '#,##0', usd: '#,##0', khac: '#,##0', no: '#,##0' },
+  Snapshot: { ngay: 'dd/MM/yyyy', tong: '#,##0', tien_gui: '#,##0', trai_phieu: '#,##0', co_phieu: '#,##0', vang: '#,##0', usd: '#,##0', khac: '#,##0', no: '#,##0', tien_mat: '#,##0' },
   Prices_Latest: { gia: '#,##0.00', ngay_gia: 'dd/MM/yyyy', cap_nhat_luc: 'dd/MM/yyyy HH:mm' },
   Plan: { gui_hang_thang: '#,##0', gui_de_dat_80: '#,##0', xac_suat_dat: '0%', ket_qua_thap: '#,##0', ket_qua_co_so: '#,##0', ket_qua_cao: '#,##0' },
   Tracking: { ngay: 'dd/MM/yyyy', gia_tri_hien_tai: '#,##0', gia_tri_ky_vong: '#,##0', gui_thang_nay_de_xuat: '#,##0' }
@@ -80,12 +80,22 @@ function applyValidation_(sheet, tab, headers) {
   });
 }
 
-/** Run once after updating the enum lists in domain-constants.gs: re-applies the dropdown rules on existing tabs. */
-function refreshValidation() {
+/** Run once after domain-constants.gs changes: adds missing trailing headers (with their number format)
+ *  and re-applies the dropdown rules on existing tabs. Never moves or renames a column. */
+function upgradeSheets() {
   var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  Object.keys(VALIDATION_LISTS).forEach(function (tab) {
+  APPS_SCRIPT_TABS.concat(PYTHON_TABS).forEach(function (tab) {
     var sheet = spreadsheet.getSheetByName(tab);
-    if (sheet) applyValidation_(sheet, tab, HEADERS[tab]);
+    if (!sheet) { createTab_(spreadsheet, tab); return; }
+    var headers = HEADERS[tab];
+    var have = sheet.getLastColumn();
+    if (have < headers.length) {
+      if (sheet.getMaxColumns() < headers.length) sheet.insertColumnsAfter(sheet.getMaxColumns(), headers.length - sheet.getMaxColumns());
+      sheet.getRange(1, have + 1, 1, headers.length - have).setValues([headers.slice(have)]).setFontWeight('bold');
+      var formats = NUMBER_FORMATS[tab] || {};
+      headers.slice(have).forEach(function (field) { if (formats[field]) setColumnFormat_(sheet, headers, field, formats[field]); });
+    }
+    applyValidation_(sheet, tab, headers);
   });
 }
 

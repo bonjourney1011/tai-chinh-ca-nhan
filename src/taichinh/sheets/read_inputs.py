@@ -15,7 +15,7 @@ from taichinh.sheets import tabs
 from taichinh.sheets.client import read_tab
 
 PRIORITY = {"cao": 1, "vua": 2, "thap": 3}
-LIQUID_GROUPS = ("tien_gui", "trai_phieu")
+LIQUID_GROUPS = ("tien_mat", "tien_gui", "trai_phieu")
 
 
 def parse_number(v, default: float = 0.0) -> float:
@@ -130,7 +130,7 @@ def load_inputs_json(path: str | Path) -> SheetInputs:
 def liquid_assets(
     holdings: pd.DataFrame, prices: dict[str, float], groups: dict[str, str]
 ) -> float:
-    """VND value of holdings in tien_gui + trai_phieu. prices: asset_id -> VND per unit
+    """VND value of holdings in tien_mat + tien_gui + trai_phieu. prices: asset_id -> VND per unit
     (deposits are priced 1.0 since so_luong is already VND)."""
     total = 0.0
     for _, h in holdings.iterrows():

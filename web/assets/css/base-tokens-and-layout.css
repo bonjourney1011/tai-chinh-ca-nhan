@@ -9,7 +9,7 @@
   --ink-muted: #6f6d68;
   --grid: #e1e0d9;
   --border: rgba(11, 11, 11, .10);
-  --g-tien_gui: #2a78d6; --g-trai_phieu: #1baf7a; --g-co_phieu: #eb6834; --g-vang: #e0a000; --g-usd: #8a5bd6; --g-khac: #898781;
+  --g-tien_mat: #0f9fb0; --g-tien_gui: #2a78d6; --g-trai_phieu: #1baf7a; --g-co_phieu: #eb6834; --g-vang: #e0a000; --g-usd: #8a5bd6; --g-khac: #898781;
   --cash: #2a78d6;
   --incoming: #eb6834;
   --stock: #1baf7a;
@@ -35,7 +35,7 @@
     --ink-muted: #9b9990;
     --grid: #2c2c2a;
     --border: rgba(255, 255, 255, .10);
-    --g-tien_gui: #3987e5; --g-trai_phieu: #199e70; --g-co_phieu: #d95926; --g-vang: #fab219; --g-usd: #a47ae6; --g-khac: #9b9990;
+    --g-tien_mat: #22b3c4; --g-tien_gui: #3987e5; --g-trai_phieu: #199e70; --g-co_phieu: #d95926; --g-vang: #fab219; --g-usd: #a47ae6; --g-khac: #9b9990;
     --cash: #3987e5;
     --incoming: #d95926;
     --stock: #199e70;
@@ -53,7 +53,7 @@
   --ink-muted: #9b9990;
   --grid: #2c2c2a;
   --border: rgba(255, 255, 255, .10);
-  --g-tien_gui: #3987e5; --g-trai_phieu: #199e70; --g-co_phieu: #d95926; --g-vang: #fab219; --g-usd: #a47ae6; --g-khac: #9b9990;
+  --g-tien_mat: #22b3c4; --g-tien_gui: #3987e5; --g-trai_phieu: #199e70; --g-co_phieu: #d95926; --g-vang: #fab219; --g-usd: #a47ae6; --g-khac: #9b9990;
   --cash: #3987e5;
   --incoming: #d95926;
   --stock: #199e70;

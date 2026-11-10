@@ -1,5 +1,5 @@
 # Asset catalog. asset_id is the key used everywhere (CSV, Sheet, engine).
-# nhom: tien_gui | trai_phieu | co_phieu | vang | usd | khac
+# nhom: tien_mat | tien_gui | trai_phieu | co_phieu | vang | usd | khac
 # loai_gia: gia (price per unit) | lai_suat (annual rate, %)
 # nhap_tay: true when no automated source exists (user enters monthly on the web page)
 assets:
@@ -12,6 +12,15 @@ assets:
     cma_key: deposit_12m
     lot_size: 1
     source: manual
+  - asset_id: TIEN_MAT
+    ten: Tiền mặt
+    nhom: tien_mat
+    tien_te: VND
+    loai_gia: lai_suat
+    nhap_tay: true
+    lot_size: 1
+    source: manual
+    # no cma_key: tracked in totals and the emergency fund, never allocated by the planner
   - asset_id: CHO_VAY
     ten: Cho vay (tiền người khác nợ Mo)
     nhom: khac

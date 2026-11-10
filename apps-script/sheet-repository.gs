@@ -93,9 +93,9 @@ function applyPlan(plan, state) {
 /** One snapshot per day: a second run on the same day overwrites it. */
 function writeSnapshot(today, summary) {
   var sheet = getSheet_(T.snapshot);
-  var row = [today, summary.tong_tai_san];
-  ASSET_GROUPS.forEach(function (group) { row.push(summary.theo_nhom[group]); });
-  row.push(summary.no);
+  // By column name: new groups are appended as new last columns, so position != ASSET_GROUPS order.
+  var values = Object.assign({ ngay: today, tong: summary.tong_tai_san, no: summary.no }, summary.theo_nhom);
+  var row = objectToRow_(HEADERS[T.snapshot], values);
   var lastRow = sheet.getLastRow();
   if (lastRow >= 2) {
     var lastDate = sheet.getRange(lastRow, 1).getValue();

@@ -3,7 +3,7 @@ import { el, formatMoney, formatMonths, formatShort, formatDayMonth, progressBar
 
 export const PLAN_LABELS = { chi_gui: 'Chỉ gửi tiền', can_bang: 'Cân bằng', tang_truong: 'Tăng trưởng' };
 export const RISK_LABELS = { bao_thu: 'Thận trọng', can_bang: 'Cân bằng', tang_truong: 'Tăng trưởng' };
-export const GROUP_LABELS = { tien_gui: 'Tiền gửi', trai_phieu: 'Trái phiếu', co_phieu: 'Cổ phiếu', vang: 'Vàng', usd: 'USD', khac: 'Khác' };
+export const GROUP_LABELS = { tien_mat: 'Tiền mặt', tien_gui: 'Tiền gửi', trai_phieu: 'Trái phiếu', co_phieu: 'Cổ phiếu', vang: 'Vàng', usd: 'USD', khac: 'Khác' };
 
 export const goalName = (payload, id) => payload.goals?.find((g) => g.goal_id === id)?.ten
   || payload.lists?.goals_active?.find((g) => g.goal_id === id)?.ten || 'Mục tiêu đã xóa';

@@ -38,7 +38,10 @@ HEADERS: dict[str, tuple[str, ...]] = {
     ),
     HOLDINGS: ("asset_id", "goal_id", "so_luong", "gia_von_vnd", "cap_nhat_luc"),
     MANUAL_PRICES: ("thoi_gian", "ngay", "asset_id", "gia", "lai_suat_nam", "ghi_chu"),
-    SNAPSHOT: ("ngay", "tong", "tien_gui", "trai_phieu", "co_phieu", "vang", "usd", "khac", "no"),
+    SNAPSHOT: (
+        "ngay", "tong", "tien_gui", "trai_phieu", "co_phieu", "vang", "usd", "khac", "no",
+        "tien_mat",
+    ),
     ASSETS: ("asset_id", "ten", "nhom", "tien_te", "loai_gia", "nhap_tay", "mo_ta"),
     PRICES_LATEST: (
         "asset_id", "ten", "nhom", "tien_te", "gia", "lai_suat_nam", "ngay_gia",

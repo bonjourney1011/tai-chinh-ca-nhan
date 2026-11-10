@@ -2,6 +2,7 @@
 import { formatShort, formatDayMonth } from './dom-and-format-helpers.js';
 
 export const GROUPS = [
+  { key: 'tien_mat', label: 'Tiền mặt' },
   { key: 'tien_gui', label: 'Tiền gửi' },
   { key: 'trai_phieu', label: 'Trái phiếu' },
   { key: 'co_phieu', label: 'Cổ phiếu' },

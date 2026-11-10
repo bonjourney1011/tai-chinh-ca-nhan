@@ -73,7 +73,7 @@ Quy ước nhập: `tien_co_san` là tiền có sẵn lúc đặt mục tiêu, t
 ### Khi code Apps Script đổi
 
 1. Dán lại các file `.gs` vừa đổi vào editor (so theo tên file).
-2. Nếu `domain-constants.gs` đổi danh sách lựa chọn (ví dụ thêm loại ngân sách): chạy hàm `refreshValidation` một lần để ô chọn trong Sheet nhận giá trị mới.
+2. Nếu `domain-constants.gs` đổi (thêm loại ngân sách, nhóm tài sản, cột mới): chạy hàm `upgradeSheets` một lần. Hàm thêm cột tiêu đề còn thiếu ở cuối tab và cập nhật ô chọn, không di chuyển cột nào.
 3. Deploy → Manage deployments → bút chì → Version: New version → Deploy. URL `/exec` giữ nguyên.
 
 ---

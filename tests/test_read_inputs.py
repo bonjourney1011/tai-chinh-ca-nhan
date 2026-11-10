@@ -47,6 +47,16 @@ def test_fixture_loads_and_budget_mapping():
     assert inp.manual_prices["lai_suat_nam"].dropna().iloc[-1] == pytest.approx(0.054)
 
 
+def test_liquid_assets_include_cash():
+    import pandas as pd
+
+    from taichinh.sheets.read_inputs import liquid_assets
+
+    h = pd.DataFrame({"asset_id": ["TIEN_MAT", "TK12", "BNB"], "so_luong": [9e6, 10e6, 1.3]})
+    groups = {"TIEN_MAT": "tien_mat", "TK12": "tien_gui", "BNB": "usd"}
+    assert liquid_assets(h, {"TIEN_MAT": 1.0, "TK12": 1.0, "BNB": 2e7}, groups) == 19e6
+
+
 def test_missing_optional_tabs():
     inp = build_inputs({tabs.GOALS: [{"goal_id": "A", "so_tien_dich": "5"}]})
     assert inp.holdings.empty and inp.manual_prices.empty and inp.budget_rows == []

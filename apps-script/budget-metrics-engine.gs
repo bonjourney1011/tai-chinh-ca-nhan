@@ -82,7 +82,7 @@ function directionReason(thu, essentialRatio, savingsRate, thieu, cutMax) {
   return 'Chi cố định ' + formatPercent(essentialRatio) + ' thu nhập, còn dư địa. Cắt bớt chi linh hoạt là cách nhanh nhất.';
 }
 
-/** info = { liquid (VND, tien_gui + trai_phieu), goals (goal views), config, tyGia }. */
+/** info = { liquid (VND, tien_mat + tien_gui + trai_phieu), goals (goal views), config, tyGia }. */
 function computeBudgetMetrics(budgetRows, info) {
   var rows = activeBudgetRows(budgetRows);
   var thu = sumMonthly(rows, 'thu_nhap');

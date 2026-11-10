@@ -90,6 +90,7 @@ export function findNonJson(value, path = '$') {
 
 export const ASSETS = [
   { asset_id: 'TK12', ten: 'Tiền gửi 12 tháng', nhom: 'tien_gui', tien_te: 'VND', loai_gia: 'lai_suat', nhap_tay: true, mo_ta: '' },
+  { asset_id: 'TIEN_MAT', ten: 'Tiền mặt', nhom: 'tien_mat', tien_te: 'VND', loai_gia: 'lai_suat', nhap_tay: true, mo_ta: '' },
   { asset_id: 'QTP', ten: 'Quỹ trái phiếu', nhom: 'trai_phieu', tien_te: 'VND', loai_gia: 'gia', nhap_tay: true, mo_ta: '' },
   { asset_id: 'E1VFVN30', ten: 'ETF VN30', nhom: 'co_phieu', tien_te: 'VND', loai_gia: 'gia', nhap_tay: false, mo_ta: '' },
   { asset_id: 'SJC', ten: 'Vàng SJC', nhom: 'vang', tien_te: 'VND', loai_gia: 'gia', nhap_tay: false, mo_ta: '' },

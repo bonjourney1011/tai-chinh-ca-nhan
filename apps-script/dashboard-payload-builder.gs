@@ -43,8 +43,9 @@ function latestDate(rows, field) {
 function buildTrend(snapshots, summary, today) {
   var todayIso = formatIsoDate(today);
   var points = (snapshots || []).filter(function (s) { return toDayOrNull(s.ngay); }).map(function (s) {
-    var p = { ngay: formatIsoDate(toDayOrNull(s.ngay)), tong: toNumberOrZero(s.tong), no: toNumberOrZero(s.no) };
-    ASSET_GROUPS.forEach(function (g) { p[g] = toNumberOrZero(s[g]); });
+    var p = { ngay: formatIsoDate(toDayOrNull(s.ngay)), tong: toNumberOrZero(s.tong) };
+    // Zero values are left out to keep the payload small; the chart reads a missing key as 0.
+    ASSET_GROUPS.concat('no').forEach(function (g) { var v = toNumberOrZero(s[g]); if (v) p[g] = v; });
     return p;
   }).filter(function (p) { return p.ngay !== todayIso; }).slice(-(TREND_POINTS - 1));
   var live = { ngay: todayIso, tong: summary.tong_tai_san, no: summary.no };
@@ -85,7 +86,8 @@ function buildDashboardPayload(state, today) {
   var byGroup = sumByGroup(valued);
   var c = { today: today, index: priceIndex.byId, tyGia: priceIndex.tyGia, valued: valued };
   var goals = buildGoalViews(state, c);
-  var budget = computeBudgetMetrics(state.budget, { liquid: byGroup.tien_gui + byGroup.trai_phieu, goals: goals, config: config, tyGia: priceIndex.tyGia });
+  var liquid = LIQUID_GROUPS.reduce(function (s, g) { return s + byGroup[g]; }, 0);
+  var budget = computeBudgetMetrics(state.budget, { liquid: liquid, goals: goals, config: config, tyGia: priceIndex.tyGia });
   var priceDate = latestDate(state.prices, 'ngay_gia');
   var dataAsOf = {
     prices: formatIsoDate(priceDate), plan: formatIsoDate(latestDate(state.planRows, 'run_at')),

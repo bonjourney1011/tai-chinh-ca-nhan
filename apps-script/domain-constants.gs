@@ -20,7 +20,7 @@ var HEADERS = {
     'ghi_chu', 'request_id'],
   Holdings: ['asset_id', 'goal_id', 'so_luong', 'gia_von_vnd', 'cap_nhat_luc'],
   Manual_Prices: ['thoi_gian', 'ngay', 'asset_id', 'gia', 'lai_suat_nam', 'ghi_chu'],
-  Snapshot: ['ngay', 'tong', 'tien_gui', 'trai_phieu', 'co_phieu', 'vang', 'usd', 'khac', 'no'],
+  Snapshot: ['ngay', 'tong', 'tien_gui', 'trai_phieu', 'co_phieu', 'vang', 'usd', 'khac', 'no', 'tien_mat'],
   Assets: ['asset_id', 'ten', 'nhom', 'tien_te', 'loai_gia', 'nhap_tay', 'mo_ta'],
   Prices_Latest: ['asset_id', 'ten', 'nhom', 'tien_te', 'gia', 'lai_suat_nam', 'ngay_gia', 'nguon', 'cap_nhat_luc'],
   Plan: ['goal_id', 'phuong_an', 'gui_hang_thang', 'gui_de_dat_80', 'xac_suat_dat', 'ket_qua_thap', 'ket_qua_co_so',
@@ -65,8 +65,8 @@ var BUDGET_TYPES = ['thu_nhap', 'chi_co_dinh', 'chi_bien_doi', 'dau_tu_thu_nhap'
 var BUDGET_CYCLES = ['thang', 'nam'];
 var BUDGET_STATUS = ['dang', 'xoa'];
 var CONTRIBUTION_TYPES = ['gui', 'rut'];
-var ASSET_GROUPS = ['tien_gui', 'trai_phieu', 'co_phieu', 'vang', 'usd', 'khac'];
-var LIQUID_GROUPS = ['tien_gui', 'trai_phieu'];
+var ASSET_GROUPS = ['tien_mat', 'tien_gui', 'trai_phieu', 'co_phieu', 'vang', 'usd', 'khac'];
+var LIQUID_GROUPS = ['tien_mat', 'tien_gui', 'trai_phieu'];
 
 var LIMITS = {
   goalVnd: 50000000000, goalUsd: 2000000, goalYears: 40, goalMonths: 480, maxGoals: 40, maxBudgetRows: 200,
