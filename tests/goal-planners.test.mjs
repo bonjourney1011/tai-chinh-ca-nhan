@@ -101,3 +101,14 @@ test('date helpers: addMonths clamps month ends and monthsUntil rounds', () => {
   assert.equal(gs.monthsUntil(TODAY, TODAY), 0);
   assert.equal(gs.monthsBetween(day('2026-01-15'), day('2026-03-14')), 1);
 });
+
+test('goal_save estimate counts what is already held for the goal, like the dashboard', () => {
+  const s = stateWithMarket(gs);
+  const base = { ten: 'Du học', so_tien_dich: 100000000, tien_te: 'VND', so_thang: 12, tien_co_san: 0, ho_so_rui_ro: 'can_bang' };
+  const first = run(gs, s, 'goal_save', base);
+  const id = s.goals[s.goals.length - 1].goal_id;
+  s.holdings.push({ asset_id: 'TK12', goal_id: id, so_luong: 50000000, gia_von_vnd: 50000000, cap_nhat_luc: '' });
+  const again = run(gs, s, 'goal_save', { ...base, goal_id: id });
+  const num = (r) => Number(/Ước tính ([\d,]+) triệu/.exec(r.message)[1].replace(',', '.'));
+  assert.ok(num(again) < num(first) / 1.8, `${first.message} | ${again.message}`);
+});

@@ -24,10 +24,13 @@ function readGoalAmount(value, currency) {
 }
 
 /** "Ước tính 4,2 triệu/tháng": rough deposit at the profile's expected return, before the full Python plans exist. */
-function quickEstimateText(goal, ctx) {
+function quickEstimateText(goal, ctx, goalId) {
   var months = monthsUntil(ctx.today, goal.ngay_dich);
-  var pmt = requiredPmt(goal.so_tien_dich, goal.tien_co_san, months, expectedReturn(ctx.config, goal.ho_so_rui_ro));
-  if (pmt <= 0) return 'Tiền có sẵn đã đủ cho mục tiêu này nếu giữ đến hạn.';
+  // Same starting value as the dashboard: cash set aside + what is already held for this goal.
+  var held = goalId ? goalHoldingValue(valueHoldings(ctx.holdings, ctx.index, ctx.tyGia), goalId).total : 0;
+  var start = toNumberOrZero(goal.tien_co_san) + vndToGoalCurrency(held, goal, ctx.tyGia);
+  var pmt = requiredPmt(goal.so_tien_dich, start, months, expectedReturn(ctx.config, goal.ho_so_rui_ro));
+  if (pmt <= 0) return 'Số tiền đang có đã đủ cho mục tiêu này nếu giữ đến hạn.';
   return 'Ước tính ' + (isUsdGoal(goal) ? Math.round(pmt) + ' USD' : formatTrieu(pmt)) + '/tháng (còn ' + months + ' tháng).';
 }
 
@@ -51,7 +54,7 @@ function planGoalSave(data, ctx) {
   if (existing) {
     goal.cap_nhat_luc = ctx.now;
     updateIn(plan, T.goals, existing.goal_id, goal);
-    message = 'Đã cập nhật mục tiêu "' + goal.ten + '". ' + quickEstimateText(goal, ctx);
+    message = 'Đã cập nhật mục tiêu "' + goal.ten + '". ' + quickEstimateText(goal, ctx, existing.goal_id);
   } else {
     var next = nextSeqId('goal', ctx.seq.goal, ctx.goals.map(function (g) { return g.goal_id; }));
     goal.goal_id = next.id;
