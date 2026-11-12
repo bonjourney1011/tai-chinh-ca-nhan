@@ -16,6 +16,7 @@ const goals = [
     goal_id: 'G001', ten: 'Đặt cọc mua nhà', so_tien_dich: 800 * M, tien_te: 'VND', ngay_dich: '2029-11-01', con_thang: 36, tien_co_san: 150 * M,
     ho_so_rui_ro: 'can_bang', uu_tien: 'cao', phuong_an_chon: 'can_bang', trang_thai: 'dang', gia_tri_hien_tai: 212 * M, tien_do_pct: 26.5, on_track: true, lech_thang: 0,
     gui_thang_nay: { de_xuat: 14.5 * M, da_gui: 14.5 * M }, uoc_tinh_nhanh: 14.2 * M,
+    nhip: { gui_6_thang: [12 * M, 13 * M, 0, 14 * M, 13.5 * M, 14.5 * M], ky_luc: { thang: '2026-11', gui: 14.5 * M }, chuoi_thang: 3, ngay_gui_cuoi: '2026-11-03' },
     plans: [
       plan('chi_gui', 16.4 * M, 19 * M, 0.78, [760 * M, 800 * M, 830 * M], houseAlloc.chi_gui, 'Ít biến động nhưng phải gửi nhiều hơn.'),
       plan('can_bang', 14.5 * M, 17.2 * M, 0.74, [700 * M, 812 * M, 905 * M], houseAlloc.can_bang, 'Cân giữa an toàn và lãi.'),
@@ -27,6 +28,7 @@ const goals = [
     goal_id: 'G002', ten: 'Quỹ học cho con', so_tien_dich: 30000, tien_te: 'USD', ngay_dich: '2032-08-01', con_thang: 69, tien_co_san: 2000,
     ho_so_rui_ro: 'tang_truong', uu_tien: 'vua', phuong_an_chon: '', trang_thai: 'dang', gia_tri_hien_tai: 5400, tien_do_pct: 18, on_track: false, lech_thang: 4,
     gui_thang_nay: { de_xuat: 6 * M, da_gui: 0 }, uoc_tinh_nhanh: 5.8 * M,
+    nhip: { gui_6_thang: [6 * M, 6 * M, 6 * M, 6 * M, 6 * M, 0], ky_luc: { thang: '2026-06', gui: 6 * M }, chuoi_thang: 5, ngay_gui_cuoi: '2026-10-05' },
     plans: [
       plan('chi_gui', 8.1 * M, 9 * M, 0.7, [28000, 30000, 31500], [alloc('USD', 'USD tiền mặt', 100, 'Giữ nguyên đô la.')], ''),
       plan('can_bang', 6 * M, 7.4 * M, 0.66, [24000, 31000, 38000], [alloc('USD', 'USD tiền mặt', 40, ''), alloc('QUY_CP', 'Quỹ cổ phiếu VN30', 60, 'Còn gần 6 năm, hợp với phần tăng trưởng.')], ''),

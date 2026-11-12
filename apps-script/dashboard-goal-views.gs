@@ -49,6 +49,44 @@ function sumDepositedThisMonth(contributions, goalId, today) {
   }, 0);
 }
 
+var MOMENTUM_MONTHS = 6;
+
+function monthKey(day) { return day.getFullYear() * 12 + day.getMonth(); }
+
+/**
+ * Small-win numbers for one goal from the ledger: net deposits (gửi − rút) of the last 6 months
+ * (oldest first, the last one is this month), the best month ever, the streak of consecutive months
+ * with a positive net deposit (this month may still be empty) and the last deposit day.
+ */
+function goalMomentum(contributions, goalId, today) {
+  var byMonth = {};
+  var lastDay = null;
+  var id = String(goalId).toUpperCase();
+  (contributions || []).forEach(function (c) {
+    var day = toDayOrNull(c.ngay);
+    if (!day || String(c.goal_id).toUpperCase() !== id) return;
+    var amount = toNumberOrZero(c.so_tien_vnd) * (c.loai === 'rut' ? -1 : 1);
+    byMonth[monthKey(day)] = (byMonth[monthKey(day)] || 0) + amount;
+    if (c.loai === 'gui' && (!lastDay || day.getTime() > lastDay.getTime())) lastDay = day;
+  });
+  var now = monthKey(today);
+  var months = [];
+  for (var k = now - MOMENTUM_MONTHS + 1; k <= now; k++) months.push(Math.round(byMonth[k] || 0));
+  var best = 0;
+  var bestKey = null;
+  Object.keys(byMonth).forEach(function (key) {
+    if (byMonth[key] > best) { best = byMonth[key]; bestKey = Number(key); }
+  });
+  var streak = 0;
+  for (var m = (byMonth[now] > 0 ? now : now - 1); byMonth[m] > 0; m--) streak++;
+  return {
+    gui_6_thang: months,
+    ky_luc: bestKey === null ? null : { thang: Math.floor(bestKey / 12) + '-' + pad(bestKey % 12 + 1, 2), gui: Math.round(best) },
+    chuoi_thang: streak,
+    ngay_gui_cuoi: lastDay ? formatIsoDate(lastDay) : ''
+  };
+}
+
 /** Python's Tracking.lech_phan_bo_json = [{asset_id, lech_pct}] (actual - target, 0-1); else drift from live holdings. */
 function driftFor(held, chosen, trackRow) {
   var data = [];
@@ -84,6 +122,7 @@ function buildGoalView(goal, state, c) {
     on_track: trackRow ? readFlagOrNull(trackRow.on_track) : null, lech_thang: lechThang,
     gui_thang_nay: { de_xuat: active ? Math.round(proposed) : 0, da_gui: Math.round(sumDepositedThisMonth(state.contributions, goal.goal_id, c.today)) },
     uoc_tinh_nhanh: estimate, plans: plans,
+    nhip: active ? goalMomentum(state.contributions, goal.goal_id, c.today) : null,
     lech_phan_bo: chosen ? driftFor(held, chosen, trackRow) : []
   };
 }

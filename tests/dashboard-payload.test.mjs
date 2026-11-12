@@ -61,7 +61,9 @@ test('goal view: progress in goal currency, tracking fields, plans, drift and th
   assert.deepEqual(g.gui_thang_nay, { de_xuat: 11000000, da_gui: 5000000 });
   assert.deepEqual(g.plans.map((p) => p.phuong_an), ['chi_gui', 'can_bang']);
   assert.deepEqual(g.plans[1].ket_qua, { thap: 1.7e9, co_so: 2.1e9, cao: 2.8e9 });
-  assert.deepEqual(g.plans[1].phan_bo[0], { asset_id: 'E1VFVN30', ten: 'ETF VN30', pct: 50, ly_do: 'tăng trưởng' });
+  // Name equal to the catalog is not repeated (the page reads lists.assets); a custom label would be kept.
+  assert.deepEqual(g.plans[1].phan_bo[0], { asset_id: 'E1VFVN30', pct: 50, ly_do: 'tăng trưởng' });
+  assert.deepEqual(plain(gs.parsePhanBo('[{"asset_id":"TK12","pct":1,"ten":"Sổ ACB"}]', {})), [{ asset_id: 'TK12', pct: 100, ly_do: '', ten: 'Sổ ACB' }]);
   const etf = g.lech_phan_bo.find((d) => d.asset_id === 'E1VFVN30');
   assert.equal(etf.muc_tieu_pct, 50);
   assert.equal(etf.hien_tai_pct, 63.6);
@@ -190,4 +192,28 @@ test('new Config keys: kich_ban enum and tai_san_nuoc_ngoai 0/1 are editable', (
   assert.match(run(gs, s, 'config_save', { values: { kich_ban: 'x' } }).error, /kịch bản/);
   assert.match(run(gs, s, 'config_save', { values: { tai_san_nuoc_ngoai: 2 } }).error, /phải từ|0 hoặc 1/);
   assert.equal(gs.resolveConfig(gs.configRowsToRaw(s.configRows)).kich_ban, 'high');
+});
+
+test('goal momentum: 6-month net deposits, record month, streak and last deposit day', () => {
+  const s = stateWithMarket(gs);
+  const add = (ngay, loai, so_tien_vnd) => s.contributions.push({ thoi_gian: NOW, ngay: day(ngay), loai, goal_id: 'G001', asset_id: 'TK12', so_tien_vnd, so_luong: so_tien_vnd, gia_don_vi: 1, ghi_chu: '', request_id: '' });
+  add('2026-07-03', 'gui', 9000000);
+  add('2026-09-05', 'gui', 4000000);
+  add('2026-10-05', 'gui', 6000000);
+  add('2026-10-20', 'rut', 1000000);
+  add('2026-11-02', 'gui', 2000000);
+  const g = plain(gs.buildDashboardPayload(s, TODAY)).goals.find((x) => x.goal_id === 'G001');
+  assert.deepEqual(g.nhip.gui_6_thang, [0, 9000000, 0, 4000000, 5000000, 2000000]);
+  assert.deepEqual(g.nhip.ky_luc, { thang: '2026-07', gui: 9000000 });
+  assert.equal(g.nhip.chuoi_thang, 3);
+  assert.equal(g.nhip.ngay_gui_cuoi, '2026-11-02');
+});
+
+test('goal momentum: empty ledger gives zeros and no record; this month empty keeps last streak', () => {
+  const s = stateWithMarket(gs);
+  let g = plain(gs.buildDashboardPayload(s, TODAY)).goals.find((x) => x.goal_id === 'G001');
+  assert.deepEqual(g.nhip, { gui_6_thang: [0, 0, 0, 0, 0, 0], ky_luc: null, chuoi_thang: 0, ngay_gui_cuoi: '' });
+  s.contributions.push({ thoi_gian: NOW, ngay: day('2026-10-05'), loai: 'gui', goal_id: 'G001', asset_id: 'TK12', so_tien_vnd: 1000000, so_luong: 1000000, gia_don_vi: 1, ghi_chu: '', request_id: '' });
+  g = plain(gs.buildDashboardPayload(s, TODAY)).goals.find((x) => x.goal_id === 'G001');
+  assert.equal(g.nhip.chuoi_thang, 1);
 });

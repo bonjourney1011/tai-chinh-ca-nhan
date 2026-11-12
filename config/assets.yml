@@ -12,6 +12,15 @@ assets:
     cma_key: deposit_12m
     lot_size: 1
     source: manual
+  - asset_id: TK6
+    ten: Tiền gửi 6 tháng
+    nhom: tien_gui
+    tien_te: VND
+    loai_gia: lai_suat
+    nhap_tay: true
+    lot_size: 1
+    source: manual
+    tinh_nhu: TK12   # drift counts it as the planned deposit; no cma_key, never allocated on its own
   - asset_id: TIEN_MAT
     ten: Tiền mặt
     nhom: tien_mat
@@ -20,7 +29,7 @@ assets:
     nhap_tay: true
     lot_size: 1
     source: manual
-    # no cma_key: tracked in totals and the emergency fund, never allocated by the planner
+    tinh_nhu: TK12   # safe money: drift counts it with the deposit; never allocated on its own
   - asset_id: CHO_VAY
     ten: Cho vay (tiền người khác nợ Mo)
     nhom: khac

@@ -156,5 +156,6 @@ function readRatePercent(value) {
   var number = Number(isPct ? text.slice(0, -1) : text);
   if (isNaN(number)) return null;
   if (isPct) return number;
-  return Math.abs(number) > 1 ? number : number * 100;
+  // Rounded so 0.07 shows as 7, not 7.000000000000001.
+  return roundTo(Math.abs(number) > 1 ? number : number * 100, 4);
 }

@@ -1,8 +1,9 @@
-// Goal detail ("Plan view"): header, three plan options to compare, drift note, actions, history.
+// Goal detail ("Plan view"): header, small wins, three plan options to compare, drift note, actions, history.
 import { el, card, mount, formatShort, formatMoney, formatMonths, formatDate, ratioToPct, progressBar, clampPct } from './dom-and-format-helpers.js';
 import { PLAN_LABELS, RISK_LABELS, trackText, assetName, planLine } from './goal-display-helpers.js';
 import { goalPrefill } from './form-specs-goal.js';
 import { renderHistoryCard } from './goal-history-panel.js';
+import { renderSmallWinsCard } from './goal-progress-small-wins.js';
 
 const BAND = [['thap', 'Thấp'], ['co_so', 'Cơ sở'], ['cao', 'Cao']];
 
@@ -48,6 +49,7 @@ export function renderGoalDetail(view, goal, payload, ctx) {
       progressBar(goal.tien_do_pct, goal.on_track ? 'good' : 'warn'),
       el('p', { class: 'muted', text: `Đã có ${formatMoney(goal.gia_tri_hien_tai, goal.tien_te)} (${Math.round(clampPct(goal.tien_do_pct))}%), ${trackText(goal)}.` }),
       el('p', { class: 'card__hint', text: planLine(goal) })),
+    renderSmallWinsCard(goal, payload),
     plans.length ? plans.map((p) => planCard(p, goal, payload, ctx)) : null,
     driftCard(goal, payload),
     el('div', { class: 'item__actions' },

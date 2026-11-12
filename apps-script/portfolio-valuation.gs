@@ -123,7 +123,11 @@ function parsePhanBo(text, index) {
   var scale = total <= 1.5 ? 100 : 1;
   return items.map(function (item) {
     var entry = index && index[item.asset_id];
-    return { asset_id: item.asset_id, ten: String(item.ten || (entry ? entry.ten : item.asset_id)), pct: roundTo(item.pct * scale, 1), ly_do: cleanText(item.ly_do, 200) };
+    var out = { asset_id: item.asset_id, pct: roundTo(item.pct * scale, 1), ly_do: cleanText(item.ly_do, 200) };
+    // The page looks names up in lists.assets; only a custom label differing from the catalog is sent.
+    if (item.ten && (!entry || String(item.ten) !== String(entry.ten))) out.ten = String(item.ten);
+    else if (!entry) out.ten = item.asset_id;
+    return out;
   });
 }
 

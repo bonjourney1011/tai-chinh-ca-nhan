@@ -79,6 +79,8 @@ def compute(
     cfg_assets = load_assets_cfg()
     cat = catalog(cfg_assets)
     to_asset = cma_to_asset(cfg_assets)
+    investable = set(to_asset.values())
+    alias = {a["asset_id"]: a["tinh_nhu"] for a in cat if a.get("tinh_nhu")}
     stocks = user_stock_ids(cfg_assets)
     recs = price_records(cat, inputs.manual_prices, data_dir)
     price_vnd = {a: r["gia_vnd"] for a, r in recs.items() if r["gia_vnd"] is not None}
@@ -122,8 +124,14 @@ def compute(
         if missing:
             res.warnings.append(f"{goal.id}: thiếu giá cho {', '.join(sorted(set(missing)))}")
         target = {to_asset.get(k, k): w for k, w in plan.mix.weights.items() if w > 0}
-        # Non-investable holdings (e.g. money lent out) count in the value, not in the drift.
-        by_asset = {a: v for a, v in by_asset.items() if a in set(to_asset.values())}
+        # Drift: a holding with `tinh_nhu` counts as that planned asset (a 6-month book or cash
+        # as the deposit TK12); other non-investable holdings (money lent out) are left out.
+        merged: dict[str, float] = {}
+        for a, v in by_asset.items():
+            a = alias.get(a, a)
+            if a in investable:
+                merged[a] = merged.get(a, 0.0) + v
+        by_asset = merged
         elapsed = months_between(parse_date(raw.get("tao_luc")), today)
         # Tracking counts the same money as the plan: cash set aside + holdings at market.
         res.tracking_rows.append(tracking_row(
